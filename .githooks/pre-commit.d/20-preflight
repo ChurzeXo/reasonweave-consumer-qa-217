@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+test "$(lab --version)" = "reasonweave v2.17.0"
+echo 20-preflight >> "$RUNNER_TEMP/gates"

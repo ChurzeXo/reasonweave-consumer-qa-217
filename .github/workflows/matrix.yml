@@ -1,0 +1,20 @@
+name: Synthetic consumer
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  governance:
+    if: github.event.pull_request.head.ref != 'qa/skip'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          case "$(cat scenario)" in
+            fail) exit 1 ;;
+            cancel) sleep 150 ;;
+            success) bash .reasonweave/check-repository.sh ;;
+            *) exit 2 ;;
+          esac

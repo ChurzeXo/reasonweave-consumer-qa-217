@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+test "$(git branch --show-current)" != main
+echo 05-protect-main >> "$RUNNER_TEMP/gates"

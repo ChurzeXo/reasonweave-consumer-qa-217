@@ -1,0 +1,1 @@
+{"version": 1, "repository": "ChurzeXo/reasonweave-consumer-qa-217", "base": "main", "checks": ["governance"], "gates": ["05-protect-main", "20-preflight", "30-orphan-guard"], "maxActive": 3}
